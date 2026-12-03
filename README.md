@@ -60,6 +60,23 @@ npm start        # serve the built pages and the API on the same port (run npm r
 | Volunteer | rakesh@kaanchidhara.example.org | vol123 |
 | Administrator | admin@kaanchidhara.example.org | admin123 |
 
+## Putting it online (Render)
+
+The repository has a `render.yaml` Blueprint, so Render can set everything up from it.
+
+1. Push this repository to GitHub.
+2. In the Render dashboard choose **New > Blueprint** and pick the repository.
+3. Render reads `render.yaml`: it installs the packages, builds the React pages (`npm run build`) and starts
+   the server with `npm start`. It also creates a random `SESSION_SECRET`.
+4. When the deploy finishes, open the `onrender.com` link Render shows and sign in with the logins above.
+
+Notes:
+
+- The free plan has no lasting disk. The SQLite file is created again with the demo data whenever the
+  service restarts, redeploys or wakes up after about 15 minutes with no visitors. The demo logins always work.
+- To keep data, add a Render disk (paid plan) mounted at `/var/data` and set `NDMS_DB=/var/data/ndms.db`.
+- On Render the server listens on the `PORT` that Render gives it, and the login cookie is sent over HTTPS only.
+
 ## Tests
 
 `npm test` runs 25 unit and integration tests with Node's own test runner. Each test file starts the API on a

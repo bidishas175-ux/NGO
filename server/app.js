@@ -12,13 +12,16 @@ import officeRoutes from './routes/office.js';
 export function createApp(db) {
   const app = express();
   app.disable('x-powered-by');
+  // behind Render's proxy: trust it so the session cookie can be marked secure (HTTPS only)
+  const onHost = process.env.NODE_ENV === 'production';
+  if (onHost) app.set('trust proxy', 1);
   app.use(express.json({ limit: '100kb' }));
   app.use(session({
     name: 'ndms.sid',
     secret: process.env.SESSION_SECRET || crypto.randomBytes(24).toString('hex'),
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: 'lax', maxAge: 8 * 60 * 60 * 1000 },
+    cookie: { httpOnly: true, sameSite: 'lax', secure: onHost, maxAge: 8 * 60 * 60 * 1000 },
   }));
   app.use(loadUser(db));
 

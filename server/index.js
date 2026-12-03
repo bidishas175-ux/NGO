@@ -12,6 +12,8 @@ import { seed } from './seed.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 5103;
+// on a host such as Render the platform sets PORT and the app must listen on all interfaces
+const HOST = process.env.HOST || (process.env.PORT ? '0.0.0.0' : '127.0.0.1');
 const prod = process.argv.includes('--prod');
 
 const db = openDb();
@@ -37,6 +39,6 @@ if (prod) {
   app.use(vite.middlewares);
 }
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`NDMS running at http://127.0.0.1:${PORT} (${prod ? 'production build' : 'dev mode'})`);
+server.listen(PORT, HOST, () => {
+  console.log(`NDMS running at http://${HOST}:${PORT} (${prod ? 'production build' : 'dev mode'})`);
 });
