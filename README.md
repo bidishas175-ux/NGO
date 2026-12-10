@@ -1,7 +1,7 @@
 # NGO Donation Management System (NDMS)
 
 Mini project for Software Engineering (ESC591), Bachelor of Computer Science, Techno India, Salt Lake.
-Prepared by **Bidisha Shaw (16500124007)** under the guidance of Prof. Poulami Dutta.
+Prepared by **Bidisha Shaw (16500124007) under the guidance of Prof. Poulami Dutta.
 
 NDMS is a web app for a small NGO. The demo data uses a made-up trust called *Kaanchidhara Seva Trust*.
 Donors can give money or goods to a campaign and get their 80G receipt right away, and every campaign page
